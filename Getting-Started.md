@@ -1,4 +1,0 @@
-- Installation instructions
-- Set up Telegram Bot token
-- Project structure overview
-- Basic usage example
