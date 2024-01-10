@@ -34,12 +34,17 @@ class Program
 
 ## Configuration
 
-- Bot configuration options
-- Setting up the Telegram Bot API connection
-- Environmental variables and configuration files
+The Telegram Bot Framework uses a configuration file or environment variables to set up and customize the bot. Here's an explanation of the key configuration values:
 
-```csharp
-// appsettings.json
+- `BotToken`: This is the unique token assigned to your bot by the BotFather on Telegram. It serves as the authentication mechanism to connect your bot to the Telegram Bot API. You should replace `"YOUR_BOT_TOKEN"` with your actual bot token.
+
+- `SkipSslValidation`: This boolean value determines whether SSL validation should be skipped or not. Setting it to `true` can be useful during development if you're using self-signed SSL certificates. However, it's recommended to set it to `false` in production to ensure secure communication with the Telegram Bot API.
+
+- `MessageWorkers`: This integer value specifies the number of message worker threads to handle incoming messages. Increasing the number of workers can improve the bot's responsiveness, especially for high-traffic bots. You can adjust this value based on the expected message load and the resources available for your deployment.
+
+To configure these values, you can use various methods such as a JSON configuration file (`appsettings.json`), environment variables, or a combination of both. Here's an example of configuring these values in `appsettings.json`:
+
+```json
 {
   "TelegramConfiguration": {
     "BotToken": "YOUR_BOT_TOKEN",
@@ -47,7 +52,16 @@ class Program
     "MessageWorkers": 2
   }
 }
+```
 
+You can replace `"YOUR_BOT_TOKEN"` with your actual bot token obtained from the BotFather on Telegram. Adjust the other values as needed based on your bot's requirements and deployment environment.
+
+Please note that it's important to keep sensitive information, such as the bot token, secure and avoid exposing it publicly or committing it to version control systems. Consider using environment variables or set [dotnet secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets):
+```
+dotnet user-secrets set "BotConfiguration:BotToken" "Your token here"
+```
+
+```csharp
 // Startup.cs
 services.Configure<BotConfiguration>(Configuration.GetSection("TelegramConfiguration"));
 ```
