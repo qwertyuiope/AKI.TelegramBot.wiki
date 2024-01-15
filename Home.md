@@ -81,10 +81,11 @@ services.Configure<BotConfiguration>(Configuration.GetSection("TelegramConfigura
 
 ## Command Handling
 
-- Defining commands and their corresponding handlers
-- Command registration and routing
-- Command arguments and parameters
-- Built-in command handlers and examples
+To handle commands in the AKI.TelegramBot framework, follow these steps:
+
+### Defining commands and their corresponding handlers
+
+You can define commands and their corresponding handlers by creating classes that inherit from the `TelegramCommandHandlerBase` class. Here's an example of a `StartCommandHandler`:
 
 ```csharp
 public class StartCommandHandler : TelegramCommandHandlerBase
@@ -99,6 +100,22 @@ public class StartCommandHandler : TelegramCommandHandlerBase
         );
     }
 }
+```
+
+### Command registration and routing
+
+To register and route commands to their respective handlers, you can use the `AddCommandHandler` method in the bot configuration. For example:
+
+```csharp
+services.AddTelegramBot(config =>
+{
+    // Other configuration options
+
+    config.AddCommandHandler<StartCommandHandler>("/start");
+});
+```
+
+In this example, the `StartCommandHandler` will be invoked when the `/start` command is received.
 ```
 
 ## Callback Handling
