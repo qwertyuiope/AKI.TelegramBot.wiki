@@ -7,7 +7,7 @@ Welcome to the AKI.TelegramBot wiki!
 1. [Command Handling](#command-handling)
 1. [Callback Handling](#callback-handling)
 1. [Middleware](#middleware)
-1. [Boot Setup](#boot-setup)
+1. [Bot Setup](#bot-setup)
 1. [Integration with Telegram Bot API](#integration-with-telegram-bot-api)
 
 ## Getting Started
