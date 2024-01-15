@@ -116,7 +116,6 @@ services.AddTelegramBot(config =>
 ```
 
 In this example, the `StartCommandHandler` will be invoked when the `/start` command is received.
-```
 
 ## Callback Handling
 
