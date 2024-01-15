@@ -13,7 +13,7 @@ Welcome to the AKI.TelegramBot wiki!
 
 ### Installation instructions
 
-Install the AKI.TelegramBot package from NuGet using the following command:
+Install the AKI.TelegramBot.Hosting package from NuGet using the following command:
 
 ```shell
 dotnet add package AKI.TelegramBot
@@ -107,22 +107,19 @@ public class StartCommandHandler : TelegramCommandHandlerBase
 To register and route commands to their respective handlers, you can use the `AddCommandHandler` method in the bot configuration. For example:
 
 ```csharp
-services.AddTelegramBot(config =>
-{
-    // Other configuration options
-
-    config.AddCommandHandler<StartCommandHandler>("/start");
-});
+services.AddTelegramBot(config)
+                .AddMessageHandler<StartCommandHandler>("/start");
 ```
 
 In this example, the `StartCommandHandler` will be invoked when the `/start` command is received.
 
 ## Callback Handling
 
-- Handling callbacks from inline keyboards and interactive elements
-- Defining callback handlers
-- Callback registration and routing
-- Examples of working with callback data
+To handle callbacks from inline keyboards and interactive elements, follow these steps:
+
+### Defining callback handlers
+
+You can define callback handlers by creating classes that inherit from the `TelegramCallbackHandlerBase` class. Here's an example of a `SettingsCallbackHandler`:
 
 ```csharp
 public class SettingsCallbackHandler : TelegramCallbackHandlerBase
@@ -137,12 +134,25 @@ public class SettingsCallbackHandler : TelegramCallbackHandlerBase
 }
 ```
 
+### Callback registration and routing
+
+To register and route callbacks to their respective handlers, you can use the `AddCallbackHandler` method in the bot configuration. For example:
+
+```csharp
+
+services.AddTelegramBot(config)
+                .AddCallbackHandler<SettingsCallbackHandler>();
+```
+
+In this example, the `SettingsCallbackHandler` will be invoked when a callback related to settings is received.
+
 ## Middleware
 
-- Overview of middleware in the Telegram Bot framework
-- Implementing custom middleware
-- Middleware order and pipeline management
-- Examples of common middleware usage
+Middleware in the AKI.TelegramBot framework allows you to add additional processing logic to the bot's message handling pipeline. Here's how you can work with middleware:
+
+### Implementing custom middleware
+
+You can implement custom middleware by creating classes that implement the `ITelegramMiddleware` interface. Here's an example of a `LoggingMiddleware`:
 
 ```csharp
 public class LoggingMiddleware : ITelegramMiddleware
@@ -160,6 +170,19 @@ public class LoggingMiddleware : ITelegramMiddleware
     }
 }
 ```
+
+### Middleware order and pipeline management
+
+The order in which middleware components are added to the bot configuration determines the order in which they are executed. You can use the `AddMiddleware` method in the bot configuration to add middleware components at specific positions in the pipeline.
+
+```csharp
+
+services.AddTelegramBot(config)
+                .AddMiddleware<LoggingMiddleware>();
+
+```
+
+In this example, the `LoggingMiddleware` will be executed before the default message handler.
 
 ## Integration with Telegram Bot API
 
