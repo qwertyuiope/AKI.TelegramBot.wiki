@@ -83,8 +83,6 @@ services.Configure<BotConfiguration>(Configuration.GetSection("TelegramConfigura
 ```csharp
 public class StartCommandHandler : TelegramCommandHandlerBase
 {
-    public override string Command => "/start";
-
     public override async Task HandleAsync(TelegramContext context, CancellationToken cancellationToken)
     {
         // Handle the /start command
