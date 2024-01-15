@@ -7,6 +7,7 @@ Welcome to the AKI.TelegramBot wiki!
 1. [Command Handling](#command-handling)
 1. [Callback Handling](#callback-handling)
 1. [Middleware](#middleware)
+1. [Boot Setup](#boot-setup)
 1. [Integration with Telegram Bot API](#integration-with-telegram-bot-api)
 
 ## Getting Started
@@ -183,6 +184,58 @@ services.AddTelegramBot(config)
 ```
 
 In this example, the `LoggingMiddleware` will be executed before the default message handler.
+
+## Bot Setup
+
+The Bot Setup is responsible for configuring the initial setup and behavior of your Telegram bot. It typically includes tasks such as setting up commands, registering handlers, and performing any necessary startup or shutdown operations.
+
+### Example
+
+Here's a simplified example of the `BotSetup` class:
+
+```csharp
+public class BotSetup : IBotSetup
+{
+    private readonly ITelegramBotClient _telegramBotClient;
+    private readonly ILogger<BotSetup> _logger;
+
+    public BotSetup(ITelegramBotClient telegramBotClient, ILogger<BotSetup> logger)
+    {
+        _telegramBotClient = telegramBotClient;
+        _logger = logger;
+    }
+
+    public async Task OnStartAsync()
+    {
+        var commands = new[]
+        {
+            new BotCommand { Command = "/start", Description = "Start the bot" },
+            new BotCommand { Command = "/help", Description = "Get help information" }
+        };
+
+        await _telegramBotClient.SetMyCommandsAsync(commands);
+        _logger.LogInformation("Commands set successfully.");
+    }
+
+    public Task OnStopAsync()
+    {
+        // Perform any necessary cleanup or shutdown operations
+        return Task.CompletedTask;
+    }
+}
+```
+
+In this example, the `OnStartAsync` method sets two commands (`/start` and `/help`) for your bot using the `SetMyCommandsAsync` method provided by the `ITelegramBotClient` interface. The `commands` array is created with the desired commands and their descriptions.
+
+The `OnStopAsync` method is provided for any necessary cleanup or shutdown operations that need to be performed when the bot is stopped.
+
+To use the `BotSetup` class, you can add it as a dependency in your application's dependency injection container and invoke the `OnStartAsync` and `OnStopAsync` methods at the appropriate times during the bot's lifecycle.
+
+```csharp
+services.AddSingleton<IBotSetup, BotSetup>();
+```
+
+Please note that you may need to adjust the logic inside the `OnStartAsync` and `OnStopAsync` methods based on your specific requirements.
 
 ## Integration with Telegram Bot API
 
