@@ -19,15 +19,22 @@ Welcome to the AKI.TelegramBot wiki!
 ```csharp
 class Program
 {
-    static async Task Main(string[] args)
+    static void Main(string[] args)
     {
-        // Create Telegram Bot client
-        var botToken = "YOUR_BOT_TOKEN";
-        var botClient = new TelegramBotClient(botToken);
+        var host = Host.CreateDefaultBuilder(args)
+            .ConfigureServices((hostContext, services) =>
+            {
+                services.AddTelegramBot(config =>
+                {
+                    config.BotToken = "YOUR_BOT_TOKEN";
+                    // Add other configuration options if needed
+                })
+                .AddMessageHandler<HelpCommandHandler>("/help")
+                .SetDefaultMessageHandler<DefaultMessageHandler>();
+            })
+            .Build();
 
-        // Register and run the bot
-        var bot = new TelegramBot(botClient);
-        await bot.RunAsync(CancellationToken.None);
+        host.Run();
     }
 }
 ```
