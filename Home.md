@@ -11,11 +11,17 @@ Welcome to the AKI.TelegramBot wiki!
 
 ## Getting Started
 
-- Installation instructions
-- Set up Telegram Bot token
-- Project structure overview
-- Basic usage example
+### Installation instructions
 
+Install the AKI.TelegramBot package from NuGet using the following command:
+
+```shell
+dotnet add package AKI.TelegramBot
+```
+
+### Basic usage example
+
+Here's an example of how to set up a basic Telegram bot using AKI.TelegramBot:
 ```csharp
 class Program
 {
